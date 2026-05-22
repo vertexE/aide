@@ -1,14 +1,5 @@
 export type ScreenId = "PLAN" | "CHAT" | "CHALLENGE" | "SETTINGS";
 
-export type HighlightTarget =
-  | { region: "NAV"; item: ScreenId }
-  | { region: "PLAN_TODOS"; itemId: string | "INPUT" }
-  | { region: "PLAN_NOTES"; itemId: string | "INPUT" }
-  | { region: "CHAT_INPUT" }
-  | { region: "CHAT_CONVERSATIONS"; itemId: string }
-  | { region: "CHALLENGES"; itemId: string }
-  | { region: "SETTINGS" | "EMPTY" };
-
 export type Todo = {
   id: string;
   text: string;
@@ -55,6 +46,7 @@ export type Snapshot = {
   updated_at: string;
 };
 
+// TODO: still need data model to be finalized
 export type Challenge = {
   id: string;
   title: string;
