@@ -1,0 +1,20 @@
+.input {
+  width: min(100%, 24rem);
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: rgb(17, 17, 17);
+  background: rgb(200, 200, 200);
+  caret-color: currentColor;
+}
+
+.input::placeholder {
+  color: inherit;
+  opacity: 0.65;
+}
+
+.input:focus,
+.input:focus-visible {
+  color: rgb(200, 200, 200);
+  background: rgb(17, 17, 17);
+}

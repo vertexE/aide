@@ -1,0 +1,50 @@
+.chatConversationColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.chatConversationHeading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 450;
+  text-transform: lowercase;
+}
+
+.chatConversationList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.chatConversationRow {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0 0.15rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chatConversationTitle {
+  min-width: 0;
+}
+
+.chatConversationIndicator {
+  display: inline-flex;
+  gap: 1ch;
+  align-items: center;
+  flex: 0 0 auto;
+  opacity: 0.75;
+}
+
+.chatConversationRow:hover,
+.chatConversationRow:focus-visible {
+  outline: none;
+  background: rgb(17, 17, 17);
+  color: rgb(200, 200, 200);
+}

@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, PropsWithChildren } from "react";
+import styles from "./TextButton.module.css";
 
 type TextButtonProps = PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement>>;
 
@@ -6,7 +7,7 @@ export function TextButton({ children, className = "", ...props }: TextButtonPro
   return (
     <button
       {...props}
-      className={`text-button${className ? ` ${className}` : ""}`}
+      className={`${styles.textButton}${className ? ` ${className}` : ""}`}
       type={props.type ?? "button"}
     >
       <span aria-hidden="true">[</span>

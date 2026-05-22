@@ -1,0 +1,27 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.navLinkActive {
+  background: rgb(17, 17, 17);
+  color: rgb(200, 200, 200);
+  text-decoration: none;
+}
+
+.navLink:hover,
+.navLink:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}

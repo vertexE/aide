@@ -1,0 +1,19 @@
+.settingsScreenSection {
+  margin-top: 2.75rem;
+}
+
+.settingsThemeRow {
+  display: inline-flex;
+  gap: 1ch;
+  align-items: center;
+}
+
+.settingsThemeSegments {
+  gap: 1ch;
+}
+
+@media (max-width: 720px) {
+  .settingsScreenSection {
+    margin-top: 2rem;
+  }
+}

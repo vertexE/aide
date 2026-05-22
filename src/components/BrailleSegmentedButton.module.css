@@ -1,0 +1,58 @@
+.segmentedButton {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.segment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.35rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.segmentSelected {
+  text-decoration: none;
+}
+
+.segmentOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0.56;
+  pointer-events: none;
+}
+
+.segmentOverlayRow {
+  display: block;
+  white-space: nowrap;
+  line-height: 0.46;
+  letter-spacing: -0.12em;
+  transform: scaleY(0.88);
+  transform-origin: center;
+}
+
+.segmentLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.segmentSelected .segmentLabel {
+  font-weight: 550;
+}
+
+.segment:hover,
+.segment:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}

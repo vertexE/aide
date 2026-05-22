@@ -1,0 +1,33 @@
+.challengeListColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.challengeListHeading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 450;
+  text-transform: lowercase;
+}
+
+.challengeListItems {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.challengeListRow {
+  padding: 0 0.15rem;
+}
+
+.challengeListLine {
+  display: inline;
+}
+
+.challengeListMeta {
+  display: inline;
+  margin-left: 1ch;
+  opacity: 0.5;
+}

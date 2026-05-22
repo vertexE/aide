@@ -1,0 +1,13 @@
+.appShell {
+  height: 100vh;
+  padding: 1.5rem 2rem 3rem;
+  background: rgb(200, 200, 200);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+@media (max-width: 720px) {
+  .appShell {
+    padding: 1.25rem 1rem 2rem;
+  }
+}
