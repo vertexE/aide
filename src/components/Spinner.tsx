@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import styles from "./Spinner.module.css";
 
 const BRAILLE_FRAMES = ["⣾", "⣽", "⣻", "⢿", "⡿", "⣟", "⣯", "⣷"];
 
@@ -21,11 +22,11 @@ export function Spinner({ label, speed = 120 }: SpinnerProps) {
   }, [speed]);
 
   return (
-    <div className="spinner" aria-live="polite">
-      <span className="spinner-glyph" aria-hidden="true">
+    <span className={styles.spinner} aria-live="polite">
+      <span className={styles.glyph} aria-hidden="true">
         {BRAILLE_FRAMES[frameIndex]}
       </span>
-      {label ? <span className="spinner-label">{label}</span> : null}
-    </div>
+      {label ? <span>{label}</span> : null}
+    </span>
   );
 }

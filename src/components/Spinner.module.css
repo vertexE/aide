@@ -1,0 +1,11 @@
+.spinner {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: center;
+  width: fit-content;
+}
+
+.glyph {
+  width: 1ch;
+  text-align: center;
+}

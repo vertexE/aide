@@ -1,0 +1,14 @@
+.divider {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.line {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+}

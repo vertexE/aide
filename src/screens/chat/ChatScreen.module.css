@@ -1,0 +1,9 @@
+.chatScreenSection {
+  margin-top: 2.75rem;
+}
+
+@media (max-width: 720px) {
+  .chatScreenSection {
+    margin-top: 2rem;
+  }
+}
