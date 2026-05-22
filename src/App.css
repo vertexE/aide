@@ -1,0 +1,202 @@
+:root {
+  font-family: "CommitMono450", "Commit Mono", monospace;
+  color: rgb(17, 17, 17);
+  background: rgb(200, 200, 200);
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: rgb(200, 200, 200);
+  color: rgb(17, 17, 17);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 1.5rem 2rem 3rem;
+  background: rgb(200, 200, 200);
+}
+
+.app-section {
+  margin-top: 2.75rem;
+}
+
+.nav-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-link.is-active {
+  background: rgb(17, 17, 17);
+  color: rgb(200, 200, 200);
+  text-decoration: none;
+}
+
+.page-header {
+  max-width: 38rem;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 450;
+  letter-spacing: 0.02em;
+}
+
+.page-index {
+  opacity: 0.95;
+}
+
+.page-description {
+  margin: 1.5rem 0 0;
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+
+.component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.component-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 12rem;
+}
+
+.component-label {
+  margin: 0;
+  text-transform: lowercase;
+}
+
+.spinner {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: center;
+  width: fit-content;
+}
+
+.spinner-glyph {
+  width: 1ch;
+  text-align: center;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.ascii-input {
+  width: min(100%, 24rem);
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: rgb(17, 17, 17);
+  background: rgb(200, 200, 200);
+  caret-color: currentColor;
+}
+
+.ascii-input::placeholder {
+  color: inherit;
+  opacity: 0.65;
+}
+
+.ascii-input:focus,
+.ascii-input:focus-visible {
+  color: rgb(200, 200, 200);
+  background: rgb(17, 17, 17);
+}
+
+.ascii-divider {
+  display: inline-flex;
+  gap: 1ch;
+  align-items: center;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ascii-divider-line {
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.text-button {
+  display: inline-flex;
+  gap: 0.08rem;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.text-button:hover,
+.text-button:focus-visible,
+.nav-link:hover,
+.nav-link:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}
+
+.text-button:disabled {
+  cursor: default;
+  opacity: 0.45;
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .app-section {
+    margin-top: 2rem;
+  }
+
+  .page-description {
+    font-size: 1.1rem;
+  }
+}
