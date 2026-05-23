@@ -1,7 +1,9 @@
 import { AppProviders } from "./app/AppProviders";
-import { useNavigation } from "./app/providers/NavigationProvider";
+import { useNavigation, useNavigationKeyboard } from "./app/providers/NavigationProvider";
 import { SCREENS } from "./app/screens";
 import type { ScreenId } from "./app/types";
+import { Divider } from "./components/Divider";
+import { FooterHelp } from "./components/FooterHelp";
 import { NavHeader } from "./components/NavHeader";
 import { ChatScreen } from "./screens/chat/ChatScreen";
 import { ChallengeScreen } from "./screens/challenge/ChallengeScreen";
@@ -26,11 +28,16 @@ function renderScreen(currentScreen: ScreenId) {
 
 function AppShell() {
   const { currentScreen } = useNavigation();
+  useNavigationKeyboard();
 
   return (
     <main className={styles.appShell}>
       <NavHeader items={SCREENS} />
-      {renderScreen(currentScreen)}
+      <div className={styles.screenRegion}>{renderScreen(currentScreen)}</div>
+      <div className={styles.footerRegion}>
+        <Divider />
+        <FooterHelp />
+      </div>
     </main>
   );
 }

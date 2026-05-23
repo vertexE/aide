@@ -1,0 +1,42 @@
+.footer {
+  display: flex;
+  gap: 2.25rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: 1.25rem;
+  padding-bottom: 0.25rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.shortcut {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.keys {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.keycap {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.15rem 0.25rem;
+  border: 1px solid currentColor;
+  border-bottom-width: 2px;
+  font-size: 0.6rem;
+  line-height: 1.1;
+  box-sizing: border-box;
+}
+
+.label {
+  font-size: 0.75rem;
+  opacity: 0.5;
+  white-space: nowrap;
+}

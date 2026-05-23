@@ -1,13 +1,25 @@
 .appShell {
+  display: flex;
+  flex-direction: column;
   height: 100vh;
-  padding: 1.5rem 2rem 3rem;
+  padding: 1.5rem 2rem 1.5rem;
   background: rgb(200, 200, 200);
   overflow: hidden;
   box-sizing: border-box;
 }
 
-@media (max-width: 720px) {
-  .appShell {
-    padding: 1.25rem 1rem 2rem;
-  }
+.screenRegion {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.footerRegion {
+  flex: 0 0 auto;
+}
+
+.footerRegion :global(.divider) {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
 }
