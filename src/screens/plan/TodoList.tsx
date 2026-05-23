@@ -1,10 +1,22 @@
+import type { RefObject } from "react";
+import { PLAN_TODOS_REGION_ID } from "../../app/navigationRegions";
+import { useNavigation } from "../../app/providers/NavigationProvider";
 import { AsciiInput } from "../../components/AsciiInput";
 import { Divider } from "../../components/Divider";
-import { useTodos } from "../../app/providers/TodosProvider";
+import type { Todo } from "../../app/types";
 import styles from "./TodoList.module.css";
 
-export function TodoList() {
-  const { items, draft, dispatch } = useTodos();
+type TodoListProps = {
+  draft: string;
+  inputRef: RefObject<HTMLInputElement>;
+  items: Todo[];
+  onDraftChange: (value: string) => void;
+  onSubmit: () => void;
+  onToggle: (id: string) => void;
+};
+
+export function TodoList({ draft, inputRef, items, onDraftChange, onSubmit, onToggle }: TodoListProps) {
+  const { enterEdit, exitEdit, focusItem, isHighlighted, mode } = useNavigation();
 
   return (
     <section className={styles.todoListColumn} aria-labelledby="todos-heading">
@@ -15,40 +27,47 @@ export function TodoList() {
 
       <AsciiInput
         aria-label="Add todo"
+        isHighlighted={mode === "NAV" && isHighlighted(PLAN_TODOS_REGION_ID, 0)}
+        onBlur={exitEdit}
         placeholder="[ ] add todo"
+        ref={inputRef}
+        onFocus={() => enterEdit(PLAN_TODOS_REGION_ID, 0)}
         value={draft}
-        onChange={(event) =>
-          dispatch({
-            type: "todos/draftChanged",
-            payload: event.currentTarget.value,
-          })
-        }
+        onChange={(event) => onDraftChange(event.currentTarget.value)}
         onKeyDown={(event) => {
           if (event.key === "Enter") {
-            dispatch({ type: "todos/added" });
+            event.preventDefault();
+            onSubmit();
+            requestAnimationFrame(() => {
+              inputRef.current?.blur();
+              exitEdit();
+            });
           }
         }}
       />
 
       <div className={styles.todoListItems}>
-        {items.map((todo) => (
-          <button
-            key={todo.id}
-            className={`${styles.todoListRow}${
-              todo.completed ? ` ${styles.todoListRowCompleted}` : ""
-            }`}
-            type="button"
-            onClick={() =>
-              dispatch({
-                type: "todos/toggled",
-                payload: { id: todo.id },
-              })
-            }
-          >
-            <span className={styles.todoListRowPrefix}>[{todo.completed ? "✓" : " "}]</span>
-            <span>{todo.text}</span>
-          </button>
-        ))}
+        {items.map((todo, index) => {
+          const itemIndex = index + 1;
+
+          return (
+            <button
+              key={todo.id}
+              className={`${styles.todoListRow}${
+                todo.completed ? ` ${styles.todoListRowCompleted}` : ""
+              }${isHighlighted(PLAN_TODOS_REGION_ID, itemIndex) ? ` ${styles.todoListRowHighlighted}` : ""}`}
+              type="button"
+              onClick={() => {
+                focusItem(PLAN_TODOS_REGION_ID, itemIndex);
+                onToggle(todo.id);
+              }}
+              onFocus={() => focusItem(PLAN_TODOS_REGION_ID, itemIndex)}
+            >
+              <span className={styles.todoListRowPrefix}>[{todo.completed ? "✓" : " "}]</span>
+              <span>{todo.text}</span>
+            </button>
+          );
+        })}
       </div>
     </section>
   );

@@ -13,6 +13,7 @@
   opacity: 0.65;
 }
 
+.inputHighlighted,
 .input:focus,
 .input:focus-visible {
   color: rgb(200, 200, 200);

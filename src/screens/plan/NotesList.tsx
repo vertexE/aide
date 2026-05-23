@@ -1,11 +1,23 @@
+import type { RefObject } from "react";
+import { PLAN_NOTES_REGION_ID } from "../../app/navigationRegions";
+import { useNavigation } from "../../app/providers/NavigationProvider";
 import { AsciiInput } from "../../components/AsciiInput";
 import { Divider } from "../../components/Divider";
-import { useNotes } from "../../app/providers/NotesProvider";
+import type { Note } from "../../app/types";
 import { formatDateHeading, formatTime, getDateKey } from "../../utils/dateFormatters";
 import styles from "./NotesList.module.css";
 
-export function NotesList() {
-  const { items, draft, dispatch } = useNotes();
+type NotesListProps = {
+  draft: string;
+  inputRef: RefObject<HTMLInputElement>;
+  items: Note[];
+  onDraftChange: (value: string) => void;
+  onSubmit: () => void;
+};
+
+export function NotesList({ draft, inputRef, items, onDraftChange, onSubmit }: NotesListProps) {
+  const { enterEdit, exitEdit, focusItem, isHighlighted, mode } = useNavigation();
+
   const sections = items.reduce<
     Array<{
       heading: string;
@@ -39,17 +51,21 @@ export function NotesList() {
 
       <AsciiInput
         aria-label="Add note"
+        isHighlighted={mode === "NAV" && isHighlighted(PLAN_NOTES_REGION_ID, 0)}
+        onBlur={exitEdit}
         placeholder="[12:38] add note"
+        ref={inputRef}
+        onFocus={() => enterEdit(PLAN_NOTES_REGION_ID, 0)}
         value={draft}
-        onChange={(event) =>
-          dispatch({
-            type: "notes/draftChanged",
-            payload: event.currentTarget.value,
-          })
-        }
+        onChange={(event) => onDraftChange(event.currentTarget.value)}
         onKeyDown={(event) => {
           if (event.key === "Enter") {
-            dispatch({ type: "notes/added" });
+            event.preventDefault();
+            onSubmit();
+            requestAnimationFrame(() => {
+              inputRef.current?.blur();
+              exitEdit();
+            });
           }
         }}
       />
@@ -60,17 +76,28 @@ export function NotesList() {
             <p className={styles.notesListSectionHeading}>{section.heading}</p>
             <div className={styles.notesListItems}>
               {section.noteIds.map((noteId) => {
-                const note = items.find((item) => item.id === noteId);
+                const noteIndex = items.findIndex((item) => item.id === noteId);
+                const note = noteIndex === -1 ? null : items[noteIndex];
 
                 if (!note) {
                   return null;
                 }
 
                 return (
-                  <div className={styles.notesListRow} key={note.id}>
+                  <button
+                    className={`${styles.notesListRow}${
+                      isHighlighted(PLAN_NOTES_REGION_ID, noteIndex + 1)
+                        ? ` ${styles.notesListRowHighlighted}`
+                        : ""
+                    }`}
+                    key={note.id}
+                    onClick={() => focusItem(PLAN_NOTES_REGION_ID, noteIndex + 1)}
+                    onFocus={() => focusItem(PLAN_NOTES_REGION_ID, noteIndex + 1)}
+                    type="button"
+                  >
                     <span className={styles.notesListRowPrefix}>[{formatTime(note.created_at)}]</span>
                     <span>{note.text}</span>
-                  </div>
+                  </button>
                 );
               })}
             </div>

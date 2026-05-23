@@ -42,9 +42,16 @@
   opacity: 0.75;
 }
 
-.chatConversationRow:hover,
-.chatConversationRow:focus-visible {
-  outline: none;
+.chatConversationRowHighlighted {
   background: rgb(17, 17, 17);
   color: rgb(200, 200, 200);
+}
+
+.chatConversationRow:hover {
+  color: rgb(200, 200, 200);
+}
+
+.chatConversationRow:focus-visible {
+  outline: 1px solid rgb(110, 110, 110);
+  outline-offset: 1px;
 }
